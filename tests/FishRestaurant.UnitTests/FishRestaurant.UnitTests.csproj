@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\FishRestaurant.Domain\FishRestaurant.Domain.csproj" />
+    <ProjectReference Include="..\..\src\FishRestaurant.Application\FishRestaurant.Application.csproj" />
+    <ProjectReference Include="..\..\src\FishRestaurant.Infrastructure\FishRestaurant.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\FishRestaurant.Desktop\FishRestaurant.Desktop.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="NSubstitute" />
+    <PackageReference Include="Shouldly" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+    <Using Include="Shouldly" />
+  </ItemGroup>
+</Project>

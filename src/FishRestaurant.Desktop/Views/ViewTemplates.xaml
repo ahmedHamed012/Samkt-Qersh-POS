@@ -1,0 +1,862 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:vm="clr-namespace:FishRestaurant.Desktop.ViewModels"
+                    xmlns:res="clr-namespace:FishRestaurant.Desktop.Resources"
+                    xmlns:c="clr-namespace:FishRestaurant.Desktop.Controls">
+  <ResourceDictionary.MergedDictionaries>
+    <ResourceDictionary Source="../Themes/Controls.xaml" />
+  </ResourceDictionary.MergedDictionaries>
+
+  <!-- Brand mark; replaced by the vector logo once supplied (Q-C1 / KI-007) -->
+  <DataTemplate x:Key="BrandMark">
+    <StackPanel HorizontalAlignment="Center">
+      <TextBlock Text="سمكة قرش" Style="{StaticResource Text.Display}" FontSize="48" Foreground="{StaticResource Brand.Gold400}" HorizontalAlignment="Center" />
+      <TextBlock Text="البحر في طبقك... والطعم في قلبك" FontSize="15" Foreground="{StaticResource Neutral.300}" HorizontalAlignment="Center" Margin="0,4,0,0" />
+    </StackPanel>
+  </DataTemplate>
+
+  <!-- Dates and numbers keep left-to-right order inside RTL tables -->
+  <Style x:Key="Cell.LeftToRight" TargetType="TextBlock">
+    <Setter Property="FlowDirection" Value="LeftToRight" />
+    <Setter Property="HorizontalAlignment" Value="Right" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="Margin" Value="6,0" />
+  </Style>
+
+  <Style x:Key="Cell.Center" TargetType="TextBlock">
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+
+  <Style x:Key="Card.Dark" TargetType="Border">
+    <Setter Property="Background" Value="{StaticResource Brand.Navy700}" />
+    <Setter Property="CornerRadius" Value="{StaticResource Radius.Card}" />
+    <Setter Property="Padding" Value="32" />
+    <Setter Property="BorderBrush" Value="{StaticResource Brand.Ocean500}" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+
+  <!-- ===== Startup ===== -->
+  <DataTemplate DataType="{x:Type vm:StartupViewModel}">
+    <Grid>
+      <Border Style="{StaticResource Card.Dark}" Width="560" VerticalAlignment="Center" HorizontalAlignment="Center">
+        <StackPanel>
+          <ContentPresenter ContentTemplate="{StaticResource BrandMark}" Margin="0,0,0,24" />
+          <TextBlock Text="{Binding Message}" Foreground="White" FontSize="17" TextWrapping="Wrap" TextAlignment="Center" />
+          <ProgressBar IsIndeterminate="True" Height="6" Margin="0,20,0,0" Visibility="{Binding IsChecking, Converter={StaticResource BoolToVisibility}}" />
+          <Button Content="{x:Static res:Strings.Common_Retry}" Style="{StaticResource Button.Gold}" Margin="0,24,0,0" HorizontalAlignment="Center"
+                  Command="{Binding RetryCommand}" />
+        </StackPanel>
+      </Border>
+    </Grid>
+  </DataTemplate>
+
+  <!-- ===== Login ===== -->
+  <DataTemplate DataType="{x:Type vm:LoginViewModel}">
+    <Grid>
+      <Border Style="{StaticResource Card.Dark}" Width="460" VerticalAlignment="Center" HorizontalAlignment="Center">
+        <StackPanel>
+          <ContentPresenter ContentTemplate="{StaticResource BrandMark}" Margin="0,0,0,8" />
+          <TextBlock Text="{Binding StationText}" Foreground="{StaticResource Brand.Aqua300}" HorizontalAlignment="Center" Margin="0,0,0,20" />
+          <TextBlock Text="{x:Static res:Strings.Login_Username}" Style="{StaticResource Text.Label}" Foreground="{StaticResource Neutral.300}" />
+          <TextBox Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight" c:FocusAssist.FocusOnLoad="True" />
+          <TextBlock Text="{x:Static res:Strings.Login_Password}" Style="{StaticResource Text.Label}" Foreground="{StaticResource Neutral.300}" />
+          <PasswordBox c:PasswordBoxAssist.BoundPassword="{Binding Password, Mode=TwoWay}" FlowDirection="LeftToRight" />
+          <TextBlock Text="{Binding ErrorMessage}" Style="{StaticResource Text.Error}" Foreground="#FF8A80" />
+          <Button Content="{x:Static res:Strings.Login_Submit}" Style="{StaticResource Button.Gold}" IsDefault="True" MinHeight="56" Margin="0,8,0,0"
+                  Command="{Binding LoginCommand}" />
+          <ProgressBar IsIndeterminate="True" Height="4" Margin="0,12,0,0" Visibility="{Binding IsBusy, Converter={StaticResource BoolToVisibility}}" />
+        </StackPanel>
+      </Border>
+    </Grid>
+  </DataTemplate>
+
+  <!-- ===== Lock overlay ===== -->
+  <DataTemplate DataType="{x:Type vm:LockViewModel}">
+    <Grid Background="#E608204A">
+      <Border Style="{StaticResource Card.Dark}" Width="440" VerticalAlignment="Center" HorizontalAlignment="Center">
+        <StackPanel>
+          <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE72E;" FontSize="40" Foreground="{StaticResource Brand.Gold400}" HorizontalAlignment="Center" />
+          <TextBlock Text="{x:Static res:Strings.Lock_Title}" Style="{StaticResource Text.Title}" Foreground="White" HorizontalAlignment="Center" Margin="0,12,0,4" />
+          <TextBlock Text="{Binding DisplayName}" Foreground="{StaticResource Brand.Aqua300}" FontSize="17" HorizontalAlignment="Center" />
+          <TextBlock Text="{x:Static res:Strings.Lock_Message}" Foreground="{StaticResource Neutral.300}" TextWrapping="Wrap" TextAlignment="Center" Margin="0,8,0,12" />
+          <PasswordBox c:PasswordBoxAssist.BoundPassword="{Binding Password, Mode=TwoWay}" FlowDirection="LeftToRight" c:FocusAssist.FocusOnLoad="True" />
+          <TextBlock Text="{Binding ErrorMessage}" Style="{StaticResource Text.Error}" Foreground="#FF8A80" />
+          <Button Content="{x:Static res:Strings.Lock_Unlock}" Style="{StaticResource Button.Gold}" IsDefault="True" Command="{Binding UnlockCommand}" />
+          <Button Content="{x:Static res:Strings.Lock_SwitchUser}" Style="{StaticResource Button.Ghost}" Foreground="White" Margin="0,8,0,0" Command="{Binding SwitchUserCommand}" />
+        </StackPanel>
+      </Border>
+    </Grid>
+  </DataTemplate>
+
+  <!-- ===== Shell ===== -->
+  <DataTemplate DataType="{x:Type vm:ShellViewModel}">
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="64" />
+        <RowDefinition Height="*" />
+      </Grid.RowDefinitions>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="232" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+
+      <!-- Header: brand · station · user · connection · lock · logout -->
+      <Border Grid.ColumnSpan="2" Background="{StaticResource Brand.Navy900}" Padding="16,0">
+        <DockPanel LastChildFill="False">
+          <TextBlock DockPanel.Dock="Left" Text="سمكة قرش" Style="{StaticResource Text.Display}" FontSize="28" Foreground="{StaticResource Brand.Gold400}" VerticalAlignment="Center" />
+          <Border DockPanel.Dock="Left" Background="{StaticResource Brand.Navy700}" CornerRadius="16" Padding="14,4" Margin="20,0,0,0" VerticalAlignment="Center">
+            <TextBlock Text="{Binding StationText}" Foreground="White" FontWeight="SemiBold" />
+          </Border>
+          <Button DockPanel.Dock="Right" Style="{StaticResource Button.Ghost}" Foreground="White" MinWidth="0" Margin="8,0,0,0"
+                  Command="{Binding LogoutCommand}" ToolTip="{x:Static res:Strings.Shell_Logout}">
+            <StackPanel Orientation="Horizontal">
+              <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xF3B1;" VerticalAlignment="Center" />
+              <TextBlock Text="{x:Static res:Strings.Shell_Logout}" Margin="8,0,0,0" />
+            </StackPanel>
+          </Button>
+          <Button DockPanel.Dock="Right" Style="{StaticResource Button.Ghost}" Foreground="White" MinWidth="0" Margin="8,0,0,0"
+                  Command="{Binding LockCommand}">
+            <StackPanel Orientation="Horizontal">
+              <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE72E;" VerticalAlignment="Center" />
+              <TextBlock Text="{x:Static res:Strings.Shell_Lock}" Margin="8,0,0,0" />
+            </StackPanel>
+          </Button>
+          <TextBlock DockPanel.Dock="Right" Text="{Binding UserText}" Foreground="White" VerticalAlignment="Center" Margin="16,0" FontSize="16" />
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="8,0">
+            <Ellipse Width="12" Height="12" Fill="#2E9E5B" />
+            <TextBlock Text="{x:Static res:Strings.Shell_Online}" Foreground="White" Margin="6,0,0,0" />
+          </StackPanel>
+        </DockPanel>
+      </Border>
+
+      <!-- Navigation (right side in RTL) -->
+      <Border Grid.Row="1" Background="{StaticResource Brand.Navy900}" Padding="12">
+        <ItemsControl ItemsSource="{Binding NavItems}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <Button Style="{StaticResource Button.Nav}"
+                      Command="{Binding DataContext.NavigateCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                      CommandParameter="{Binding}">
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock FontFamily="Segoe MDL2 Assets" Text="{Binding Glyph}" FontSize="18" VerticalAlignment="Center" Foreground="{StaticResource Brand.Gold400}" />
+                  <TextBlock Text="{Binding Title}" Margin="12,0,0,0" VerticalAlignment="Center" />
+                </StackPanel>
+              </Button>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </Border>
+
+      <!-- Content (back-office light theme) -->
+      <Border Grid.Row="1" Grid.Column="1" Background="{StaticResource Neutral.100}" Padding="24">
+        <ContentControl Content="{Binding CurrentPage}" Focusable="False" TextElement.Foreground="{StaticResource Neutral.900}" />
+      </Border>
+    </Grid>
+  </DataTemplate>
+
+  <!-- ===== Home (placeholder until Phase 3) ===== -->
+  <DataTemplate DataType="{x:Type vm:HomeViewModel}">
+    <Border Style="{StaticResource Card.Light}" VerticalAlignment="Top">
+      <StackPanel>
+        <TextBlock Text="{Binding Title}" Style="{StaticResource Text.Title}" Foreground="{StaticResource Brand.Navy900}" />
+        <TextBlock Text="{Binding Welcome}" FontSize="18" Margin="0,0,0,12" />
+        <TextBlock Text="{Binding Note}" TextWrapping="Wrap" Foreground="{StaticResource Neutral.600}" />
+      </StackPanel>
+    </Border>
+  </DataTemplate>
+
+  <!-- ===== Change password ===== -->
+  <DataTemplate DataType="{x:Type vm:ChangePasswordViewModel}">
+    <Grid>
+      <Border Style="{StaticResource Card.Light}" Width="460" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,24,0,0">
+        <StackPanel>
+          <TextBlock Text="{x:Static res:Strings.ChangePassword_Title}" Style="{StaticResource Text.Title}" Foreground="{StaticResource Brand.Navy900}" />
+          <TextBlock Text="{x:Static res:Strings.ChangePassword_Required}" TextWrapping="Wrap" Foreground="{StaticResource Brand.Wood600}"
+                     Visibility="{Binding IsForced, Converter={StaticResource BoolToVisibility}}" />
+          <TextBlock Text="{x:Static res:Strings.ChangePassword_Current}" Style="{StaticResource Text.Label}" />
+          <PasswordBox c:PasswordBoxAssist.BoundPassword="{Binding CurrentPassword, Mode=TwoWay}" FlowDirection="LeftToRight" c:FocusAssist.FocusOnLoad="True" />
+          <TextBlock Text="{x:Static res:Strings.ChangePassword_New}" Style="{StaticResource Text.Label}" />
+          <PasswordBox c:PasswordBoxAssist.BoundPassword="{Binding NewPassword, Mode=TwoWay}" FlowDirection="LeftToRight" />
+          <TextBlock Text="{x:Static res:Strings.ChangePassword_Confirm}" Style="{StaticResource Text.Label}" />
+          <PasswordBox c:PasswordBoxAssist.BoundPassword="{Binding ConfirmPassword, Mode=TwoWay}" FlowDirection="LeftToRight" />
+          <TextBlock Text="{Binding ErrorMessage}" Style="{StaticResource Text.Error}" />
+          <TextBlock Text="{Binding InfoMessage}" Foreground="{StaticResource Status.Success}" Margin="0,4" />
+          <Button Content="{x:Static res:Strings.Common_Save}" IsDefault="True" Margin="0,8,0,0" Command="{Binding SaveCommand}" />
+        </StackPanel>
+      </Border>
+    </Grid>
+  </DataTemplate>
+
+  <!-- ===== Users ===== -->
+  <DataTemplate DataType="{x:Type vm:UsersViewModel}">
+    <Grid>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="24" />
+        <ColumnDefinition Width="400" />
+      </Grid.ColumnDefinitions>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+      </Grid.RowDefinitions>
+
+      <DockPanel Grid.ColumnSpan="3" Margin="0,0,0,12">
+        <TextBlock Text="{x:Static res:Strings.Users_Title}" Style="{StaticResource Text.Title}" Foreground="{StaticResource Brand.Navy900}" Margin="0" VerticalAlignment="Center" />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+          <Button Content="{x:Static res:Strings.Common_Refresh}" Style="{StaticResource Button.Ghost}" Command="{Binding LoadCommand}" Margin="0,0,8,0" />
+          <Button Content="{x:Static res:Strings.Users_New}" Command="{Binding NewCommand}" IsEnabled="{Binding CanManage}" />
+        </StackPanel>
+      </DockPanel>
+
+      <DataGrid Grid.Row="1" ItemsSource="{Binding Users}" SelectedItem="{Binding SelectedUser}">
+        <DataGrid.Columns>
+          <DataGridTextColumn Header="{x:Static res:Strings.Users_DisplayName}" Binding="{Binding User.DisplayName}" Width="2*" />
+          <DataGridTextColumn Header="{x:Static res:Strings.Users_Username}" Binding="{Binding User.Username}" Width="*" />
+          <DataGridTextColumn Header="{x:Static res:Strings.Users_Roles}" Binding="{Binding RolesText}" Width="*" />
+          <DataGridTextColumn Header="{x:Static res:Strings.Users_Status}" Binding="{Binding StatusText}" Width="*" />
+          <DataGridTextColumn Header="{x:Static res:Strings.Users_LastLogin}" Binding="{Binding LastLoginText}" Width="150" ElementStyle="{StaticResource Cell.LeftToRight}" />
+        </DataGrid.Columns>
+      </DataGrid>
+
+      <Border Grid.Row="1" Grid.Column="2" Style="{StaticResource Card.Light}" Padding="20">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <StackPanel>
+            <StackPanel Visibility="{Binding IsEditing, Converter={StaticResource BoolToVisibility}}" IsEnabled="{Binding CanManage}">
+              <TextBlock Text="{x:Static res:Strings.Users_Username}" Style="{StaticResource Text.Label}" />
+              <TextBox Text="{Binding EditUsername, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight" IsEnabled="{Binding IsNew}" />
+              <TextBlock Text="{x:Static res:Strings.Users_DisplayName}" Style="{StaticResource Text.Label}" />
+              <TextBox Text="{Binding EditDisplayName, UpdateSourceTrigger=PropertyChanged}" />
+              <StackPanel Visibility="{Binding IsNew, Converter={StaticResource BoolToVisibility}}">
+                <TextBlock Text="{x:Static res:Strings.Users_Password}" Style="{StaticResource Text.Label}" />
+                <PasswordBox c:PasswordBoxAssist.BoundPassword="{Binding EditPassword, Mode=TwoWay}" FlowDirection="LeftToRight" />
+                <CheckBox Content="{x:Static res:Strings.Users_MustChange}" IsChecked="{Binding EditMustChangePassword}" />
+              </StackPanel>
+              <TextBlock Text="{x:Static res:Strings.Users_Roles}" Style="{StaticResource Text.Label}" />
+              <ItemsControl ItemsSource="{Binding RoleOptions}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <CheckBox Content="{Binding Role.NameAr}" IsChecked="{Binding IsSelected}" />
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <CheckBox Content="{x:Static res:Strings.Users_Active}" IsChecked="{Binding EditIsActive}" Visibility="{Binding IsExisting, Converter={StaticResource BoolToVisibility}}" />
+              <Button Content="{x:Static res:Strings.Common_Save}" Margin="0,12,0,0" Command="{Binding SaveCommand}" />
+            </StackPanel>
+
+            <!-- Existing user: password, lockout, override PIN -->
+            <StackPanel Visibility="{Binding IsExisting, Converter={StaticResource BoolToVisibility}}" Margin="0,20,0,0">
+              <Separator />
+              <StackPanel IsEnabled="{Binding CanResetPasswords}">
+                <TextBlock Text="{x:Static res:Strings.Users_ResetPassword}" Style="{StaticResource Text.Label}" />
+                <PasswordBox c:PasswordBoxAssist.BoundPassword="{Binding EditPassword, Mode=TwoWay}" FlowDirection="LeftToRight" />
+                <CheckBox Content="{x:Static res:Strings.Users_MustChange}" IsChecked="{Binding EditMustChangePassword}" />
+                <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                  <Button Content="{x:Static res:Strings.Users_ResetPassword}" Command="{Binding ResetPasswordCommand}" Margin="0,0,8,0" />
+                  <Button Content="{x:Static res:Strings.Users_Unlock}" Style="{StaticResource Button.Ghost}" Command="{Binding UnlockCommand}" />
+                </StackPanel>
+              </StackPanel>
+              <StackPanel IsEnabled="{Binding CanManage}" Margin="0,12,0,0">
+                <TextBlock Text="{x:Static res:Strings.Users_Pin}" Style="{StaticResource Text.Label}" />
+                <PasswordBox c:PasswordBoxAssist.BoundPassword="{Binding EditPin, Mode=TwoWay}" FlowDirection="LeftToRight" MaxLength="8" />
+                <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                  <Button Content="{x:Static res:Strings.Users_SetPin}" Command="{Binding SetPinCommand}" Margin="0,0,8,0" />
+                  <Button Content="{x:Static res:Strings.Users_ClearPin}" Style="{StaticResource Button.Ghost}" Command="{Binding ClearPinCommand}" />
+                </StackPanel>
+              </StackPanel>
+            </StackPanel>
+
+            <TextBlock Text="{Binding ErrorMessage}" Style="{StaticResource Text.Error}" />
+            <TextBlock Text="{Binding InfoMessage}" Foreground="{StaticResource Status.Success}" Margin="0,4" />
+          </StackPanel>
+        </ScrollViewer>
+      </Border>
+    </Grid>
+  </DataTemplate>
+
+  <!-- ===== Restaurant profile & security settings ===== -->
+  <DataTemplate DataType="{x:Type vm:RestaurantSettingsViewModel}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+      <Border Style="{StaticResource Card.Light}" MaxWidth="720" HorizontalAlignment="Left">
+        <StackPanel>
+          <TextBlock Text="{x:Static res:Strings.Settings_Title}" Style="{StaticResource Text.Title}" Foreground="{StaticResource Brand.Navy900}" />
+          <StackPanel IsEnabled="{Binding CanEdit}">
+            <TextBlock Text="{x:Static res:Strings.Settings_Name}" Style="{StaticResource Text.Label}" />
+            <TextBox Text="{Binding NameAr, UpdateSourceTrigger=PropertyChanged}" />
+            <TextBlock Text="{x:Static res:Strings.Settings_Tagline}" Style="{StaticResource Text.Label}" />
+            <TextBox Text="{Binding Tagline, UpdateSourceTrigger=PropertyChanged}" />
+            <TextBlock Text="{x:Static res:Strings.Settings_Address}" Style="{StaticResource Text.Label}" />
+            <TextBox Text="{Binding Address, UpdateSourceTrigger=PropertyChanged}" />
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <StackPanel>
+                <TextBlock Text="{x:Static res:Strings.Settings_Phone1}" Style="{StaticResource Text.Label}" />
+                <TextBox Text="{Binding Phone1, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight" />
+              </StackPanel>
+              <StackPanel Grid.Column="2">
+                <TextBlock Text="{x:Static res:Strings.Settings_Phone2}" Style="{StaticResource Text.Label}" />
+                <TextBox Text="{Binding Phone2, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight" />
+              </StackPanel>
+            </Grid>
+            <TextBlock Text="{x:Static res:Strings.Settings_Footer}" Style="{StaticResource Text.Label}" />
+            <TextBox Text="{Binding ReceiptFooter, UpdateSourceTrigger=PropertyChanged}" />
+
+            <TextBlock Text="{x:Static res:Strings.Settings_Security}" Style="{StaticResource Text.Title}" Foreground="{StaticResource Brand.Navy900}" Margin="0,24,0,0" />
+            <TextBlock Text="{x:Static res:Strings.Settings_MaxFailed}" Style="{StaticResource Text.Label}" />
+            <TextBox Text="{Binding MaxFailedLogins, UpdateSourceTrigger=PropertyChanged}" Width="120" HorizontalAlignment="Left" FlowDirection="LeftToRight" />
+            <TextBlock Text="{x:Static res:Strings.Settings_LockoutMinutes}" Style="{StaticResource Text.Label}" />
+            <TextBox Text="{Binding LockoutMinutes, UpdateSourceTrigger=PropertyChanged}" Width="120" HorizontalAlignment="Left" FlowDirection="LeftToRight" />
+            <TextBlock Text="{x:Static res:Strings.Settings_IdleLock}" Style="{StaticResource Text.Label}" />
+            <TextBox Text="{Binding IdleLockMinutes, UpdateSourceTrigger=PropertyChanged}" Width="120" HorizontalAlignment="Left" FlowDirection="LeftToRight" />
+
+            <Button Content="{x:Static res:Strings.Common_Save}" HorizontalAlignment="Left" Margin="0,20,0,0" Command="{Binding SaveCommand}" />
+          </StackPanel>
+          <TextBlock Text="{Binding ErrorMessage}" Style="{StaticResource Text.Error}" />
+          <TextBlock Text="{Binding InfoMessage}" Foreground="{StaticResource Status.Success}" Margin="0,4" />
+        </StackPanel>
+      </Border>
+    </ScrollViewer>
+  </DataTemplate>
+
+  <c:LocalTimeConverter x:Key="LocalTime" />
+
+  <!-- ===== Shared bits for back-office editors ===== -->
+  <Style x:Key="Button.Small" TargetType="Button" BasedOn="{StaticResource Button.Base}">
+    <Setter Property="MinHeight" Value="36" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="Padding" Value="12,4" />
+    <Setter Property="FontSize" Value="14" />
+  </Style>
+  <Style x:Key="Button.SmallGhost" TargetType="Button" BasedOn="{StaticResource Button.Ghost}">
+    <Setter Property="MinHeight" Value="36" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="Padding" Value="12,4" />
+    <Setter Property="FontSize" Value="14" />
+  </Style>
+  <Style x:Key="Cell.EditBox" TargetType="TextBox">
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Padding" Value="4,0" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="FontSize" Value="15" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style x:Key="Cell.EditBoxLtr" TargetType="TextBox" BasedOn="{StaticResource Cell.EditBox}">
+    <Setter Property="FlowDirection" Value="LeftToRight" />
+    <Setter Property="HorizontalContentAlignment" Value="Right" />
+    <Setter Property="c:SelectAllOnFocus.IsEnabled" Value="True" />
+  </Style>
+  <Style x:Key="Text.Hint" TargetType="TextBlock">
+    <Setter Property="Foreground" Value="{StaticResource Neutral.600}" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+    <Setter Property="FontSize" Value="14" />
+  </Style>
+  <Style x:Key="Text.Section" TargetType="TextBlock">
+    <Setter Property="FontSize" Value="17" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="Foreground" Value="{StaticResource Brand.Navy900}" />
+    <Setter Property="Margin" Value="0,16,0,4" />
+  </Style>
+
+  <!-- ===== Catalog: categories · products · editor ===== -->
+  <DataTemplate DataType="{x:Type vm:CatalogViewModel}">
+    <Grid>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="200" />
+        <ColumnDefinition Width="16" />
+        <ColumnDefinition Width="3*" MinWidth="420" />
+        <ColumnDefinition Width="16" />
+        <ColumnDefinition Width="2*" MinWidth="420" MaxWidth="560" />
+      </Grid.ColumnDefinitions>
+
+      <!-- Categories -->
+      <Border Style="{StaticResource Card.Light}" Padding="12">
+        <DockPanel>
+          <TextBlock DockPanel.Dock="Top" Text="{x:Static res:Strings.Catalog_Categories}" Style="{StaticResource Text.Section}" Margin="4,0,0,8" />
+          <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,8,0,0" IsEnabled="{Binding CanManage}">
+            <Button Content="{x:Static res:Strings.Catalog_NewCategory}" Style="{StaticResource Button.Small}" Command="{Binding NewCategoryCommand}" Margin="0,0,8,0" />
+            <Button Content="{x:Static res:Strings.Common_Edit}" Style="{StaticResource Button.SmallGhost}" Command="{Binding EditCategoryCommand}" />
+          </StackPanel>
+          <ListBox ItemsSource="{Binding Categories}" SelectedItem="{Binding SelectedCategory}" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <ListBox.ItemContainerStyle>
+              <Style TargetType="ListBoxItem">
+                <Setter Property="Padding" Value="8,6" />
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+              </Style>
+            </ListBox.ItemContainerStyle>
+            <ListBox.ItemTemplate>
+              <DataTemplate>
+                <DockPanel>
+                  <Border DockPanel.Dock="Left" Width="6" CornerRadius="3" Margin="0,2,10,2" Background="{Binding Category.ColorHex, FallbackValue=#5B6B80, TargetNullValue=#5B6B80}" />
+                  <StackPanel>
+                    <TextBlock Text="{Binding Title}" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding Subtitle}" FontSize="12" Foreground="{StaticResource Neutral.600}" />
+                  </StackPanel>
+                </DockPanel>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </DockPanel>
+      </Border>
+
+      <!-- Products -->
+      <DockPanel Grid.Column="2">
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+            <Button Content="{x:Static res:Strings.Common_Refresh}" Style="{StaticResource Button.Ghost}" Command="{Binding LoadCommand}" Margin="0,0,8,0" />
+            <Button Content="{x:Static res:Strings.Catalog_NewProduct}" Command="{Binding NewProductCommand}" IsEnabled="{Binding CanManage}" />
+          </StackPanel>
+          <TextBlock Text="{x:Static res:Strings.Catalog_Title}" Style="{StaticResource Text.Title}" Foreground="{StaticResource Brand.Navy900}" Margin="0,0,8,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+        </DockPanel>
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+          <CheckBox DockPanel.Dock="Right" Content="{x:Static res:Strings.Catalog_ShowInactive}" IsChecked="{Binding ShowInactive}" Margin="12,0,0,0" />
+          <TextBlock DockPanel.Dock="Left" FontFamily="Segoe MDL2 Assets" Text="&#xE721;" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{StaticResource Neutral.600}" />
+          <TextBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" ToolTip="{x:Static res:Strings.Common_Search}" />
+        </DockPanel>
+        <TextBlock DockPanel.Dock="Bottom" Text="{Binding CountText}" Style="{StaticResource Text.Hint}" Margin="0,6,0,0" />
+        <DataGrid ItemsSource="{Binding Products}" SelectedItem="{Binding SelectedProduct}">
+          <DataGrid.RowStyle>
+            <Style TargetType="DataGridRow">
+              <Style.Triggers>
+                <DataTrigger Binding="{Binding Item.IsActive}" Value="False">
+                  <Setter Property="Foreground" Value="{StaticResource Neutral.600}" />
+                  <Setter Property="FontStyle" Value="Italic" />
+                </DataTrigger>
+              </Style.Triggers>
+            </Style>
+          </DataGrid.RowStyle>
+          <DataGrid.Columns>
+            <DataGridTextColumn Header="{x:Static res:Strings.Catalog_Name}" Binding="{Binding Item.NameAr}" Width="2*" MinWidth="130" />
+            <DataGridTextColumn Header="{x:Static res:Strings.Catalog_Category}" Binding="{Binding CategoryName}" Width="*" MinWidth="90" />
+            <DataGridTextColumn Header="{x:Static res:Strings.Catalog_Price}" Binding="{Binding PriceText}" Width="110" ElementStyle="{StaticResource Cell.Center}" />
+            <DataGridTextColumn Header="{x:Static res:Strings.Catalog_Status}" Binding="{Binding StatusText}" Width="64" ElementStyle="{StaticResource Cell.Center}" />
+          </DataGrid.Columns>
+        </DataGrid>
+      </DockPanel>
+
+      <!-- Editor -->
+      <Border Grid.Column="4" Style="{StaticResource Card.Light}" Padding="20">
+        <Grid>
+          <TextBlock Text="{x:Static res:Strings.Catalog_EditorEmpty}" Style="{StaticResource Text.Hint}" VerticalAlignment="Center" TextAlignment="Center"
+                     Visibility="{Binding IsEditorEmpty, Converter={StaticResource BoolToVisibility}}" />
+
+          <!-- Category editor -->
+          <ScrollViewer VerticalScrollBarVisibility="Auto" Visibility="{Binding IsCategoryEditor, Converter={StaticResource BoolToVisibility}}">
+            <StackPanel>
+              <TextBlock Text="{Binding EditorTitle}" Style="{StaticResource Text.Title}" Foreground="{StaticResource Brand.Navy900}" TextWrapping="Wrap" />
+              <StackPanel IsEnabled="{Binding CanManage}">
+                <TextBlock Text="{x:Static res:Strings.Catalog_NameAr}" Style="{StaticResource Text.Label}" />
+                <TextBox Text="{Binding CatNameAr, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock Text="{x:Static res:Strings.Catalog_NameEn}" Style="{StaticResource Text.Label}" />
+                <TextBox Text="{Binding CatNameEn, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight" />
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="16" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <StackPanel>
+                    <TextBlock Text="{x:Static res:Strings.Catalog_SortOrder}" Style="{StaticResource Text.Label}" />
+                    <TextBox Text="{Binding CatSortOrder, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight" />
+                  </StackPanel>
+                  <StackPanel Grid.Column="2">
+                    <TextBlock Text="{x:Static res:Strings.Catalog_Color}" Style="{StaticResource Text.Label}" />
+                    <DockPanel>
+                      <Border DockPanel.Dock="Right" Width="36" Height="36" CornerRadius="6" Margin="8,0,0,0" Background="{Binding CatColor}" BorderBrush="{StaticResource Neutral.300}" BorderThickness="1" />
+                      <TextBox Text="{Binding CatColor, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight" MaxLength="7" />
+                    </DockPanel>
+                  </StackPanel>
+                </Grid>
+                <TextBlock Text="{x:Static res:Strings.Catalog_Channels}" Style="{StaticResource Text.Label}" />
+                <WrapPanel>
+                  <CheckBox Content="{x:Static res:Strings.Channel_RawFish}" IsChecked="{Binding CatRawFish}" Margin="0,4,16,4" />
+                  <CheckBox Content="{x:Static res:Strings.Channel_Takeaway}" IsChecked="{Binding CatTakeaway}" Margin="0,4,16,4" />
+                  <CheckBox Content="{x:Static res:Strings.Channel_DineIn}" IsChecked="{Binding CatDineIn}" Margin="0,4,16,4" />
+                  <CheckBox Content="{x:Static res:Strings.Channel_Delivery}" IsChecked="{Binding CatDelivery}" Margin="0,4,16,4" />
+                </WrapPanel>
+                <CheckBox Content="{x:Static res:Strings.Catalog_CategoryTaxExempt}" IsChecked="{Binding CatTaxExempt}" Margin="0,12,0,4" />
+                <CheckBox Content="{x:Static res:Strings.Catalog_ActiveCheck}" IsChecked="{Binding CatActive}" />
+                <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+                  <Button Content="{x:Static res:Strings.Common_Save}" Command="{Binding SaveCategoryCommand}" Margin="0,0,8,0" />
+                  <Button Content="{x:Static res:Strings.Common_Close}" Style="{StaticResource Button.Ghost}" Command="{Binding CloseEditorCommand}" />
+                </StackPanel>
+              </StackPanel>
+              <TextBlock Text="{Binding ErrorMessage}" Style="{StaticResource Text.Error}" />
+              <TextBlock Text="{Binding InfoMessage}" Foreground="{StaticResource Status.Success}" Margin="0,4" />
+            </StackPanel>
+          </ScrollViewer>
+
+          <!-- Product editor -->
+          <ScrollViewer VerticalScrollBarVisibility="Auto" Visibility="{Binding IsProductEditor, Converter={StaticResource BoolToVisibility}}">
+            <StackPanel>
+              <TextBlock Text="{Binding EditorTitle}" Style="{StaticResource Text.Title}" Foreground="{StaticResource Brand.Navy900}" TextWrapping="Wrap" />
+              <StackPanel IsEnabled="{Binding CanManage}">
+                <TextBlock Text="{x:Static res:Strings.Catalog_NameAr}" Style="{StaticResource Text.Label}" />
+                <TextBox Text="{Binding PNameAr, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock Text="{x:Static res:Strings.Catalog_Description}" Style="{StaticResource Text.Label}" />
+                <TextBox Text="{Binding PDescription, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock Text="{x:Static res:Strings.Catalog_NameEn}" Style="{StaticResource Text.Label}" />
+                <TextBox Text="{Binding PNameEn, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight" />
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="12" />
+                    <ColumnDefinition Width="110" />
+                    <ColumnDefinition Width="12" />
+                    <ColumnDefinition Width="80" />
+                  </Grid.ColumnDefinitions>
+                  <StackPanel>
+                    <TextBlock Text="{x:Static res:Strings.Catalog_Category}" Style="{StaticResource Text.Label}" />
+                    <ComboBox ItemsSource="{Binding CategoryChoices}" SelectedItem="{Binding PCategory}" DisplayMemberPath="NameAr" />
+                  </StackPanel>
+                  <StackPanel Grid.Column="2">
+                    <TextBlock Text="{x:Static res:Strings.Catalog_Unit}" Style="{StaticResource Text.Label}" />
+                    <ComboBox ItemsSource="{Binding Units}" SelectedItem="{Binding PUnit}" DisplayMemberPath="Text" />
+                  </StackPanel>
+                  <StackPanel Grid.Column="4">
+                    <TextBlock Text="{x:Static res:Strings.Catalog_SortOrder}" Style="{StaticResource Text.Label}" />
+                    <TextBox Text="{Binding PSortOrder, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight" />
+                  </StackPanel>
+                </Grid>
+
+                <TextBlock Text="{x:Static res:Strings.Catalog_Variants}" Style="{StaticResource Text.Section}" />
+                <DataGrid ItemsSource="{Binding Variants}" SelectedItem="{Binding SelectedVariant}" IsReadOnly="False" c:BubbleMouseWheel.IsEnabled="True" MinHeight="90" MaxHeight="220">
+                  <DataGrid.Columns>
+                    <DataGridTextColumn Header="{x:Static res:Strings.Catalog_VariantName}" Binding="{Binding NameAr, UpdateSourceTrigger=PropertyChanged}" Width="*" MinWidth="90"
+                                        EditingElementStyle="{StaticResource Cell.EditBox}" />
+                    <DataGridTemplateColumn Header="{x:Static res:Strings.Catalog_Price}" Width="92">
+                      <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                          <TextBox x:Name="VariantPrice" Text="{Binding PriceText, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource Cell.EditBoxLtr}" Background="Transparent"
+                                   IsEnabled="{Binding DataContext.CanEditPrices, RelativeSource={RelativeSource AncestorType=DataGrid}}" />
+                          <DataTemplate.Triggers>
+                            <DataTrigger Binding="{Binding IsPriceInvalid}" Value="True">
+                              <Setter TargetName="VariantPrice" Property="Foreground" Value="{StaticResource Status.Danger}" />
+                            </DataTrigger>
+                          </DataTemplate.Triggers>
+                        </DataTemplate>
+                      </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn Header="{x:Static res:Strings.Catalog_VariantDefault}" Width="62">
+                      <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                          <CheckBox IsChecked="{Binding IsDefault, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Center" Margin="0" />
+                        </DataTemplate>
+                      </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn Header="{x:Static res:Strings.Common_Active}" Width="48">
+                      <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                          <CheckBox IsChecked="{Binding IsActive, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Center" Margin="0" />
+                        </DataTemplate>
+                      </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn Width="40">
+                      <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                          <Button Style="{StaticResource Button.SmallGhost}" Padding="6,0" MinHeight="30" ToolTip="{x:Static res:Strings.Common_Remove}"
+                                  Command="{Binding DataContext.RemoveVariantCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}" CommandParameter="{Binding}">
+                            <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE711;" />
+                          </Button>
+                        </DataTemplate>
+                      </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                  </DataGrid.Columns>
+                </DataGrid>
+                <Button Content="{x:Static res:Strings.Catalog_AddVariant}" Style="{StaticResource Button.SmallGhost}" HorizontalAlignment="Left" Margin="0,6,0,0" Command="{Binding AddVariantCommand}" />
+                <StackPanel Visibility="{Binding IsExistingProduct, Converter={StaticResource BoolToVisibility}}" IsEnabled="{Binding CanEditPrices}">
+                  <TextBlock Text="{x:Static res:Strings.Catalog_PriceReason}" Style="{StaticResource Text.Label}" />
+                  <TextBox Text="{Binding PriceChangeReason, UpdateSourceTrigger=PropertyChanged}" />
+                </StackPanel>
+
+                <TextBlock Text="{x:Static res:Strings.Catalog_Behaviour}" Style="{StaticResource Text.Section}" />
+                <CheckBox Content="{x:Static res:Strings.Catalog_SoldByWeight}" IsChecked="{Binding PSoldByWeight}" />
+                <CheckBox Content="{x:Static res:Strings.Catalog_AllowsPreparation}" IsChecked="{Binding PAllowsPreparation}" />
+                <CheckBox Content="{x:Static res:Strings.Catalog_RequiresKitchen}" IsChecked="{Binding PRequiresKitchen}" />
+                <CheckBox Content="{x:Static res:Strings.Catalog_TrackInventory}" IsChecked="{Binding PTrackInventory}" />
+                <CheckBox Content="{x:Static res:Strings.Catalog_AllowOpenPrice}" IsChecked="{Binding PAllowOpenPrice}" />
+                <TextBlock Text="{x:Static res:Strings.Catalog_Channels}" Style="{StaticResource Text.Label}" />
+                <WrapPanel>
+                  <CheckBox Content="{x:Static res:Strings.Channel_RawFish}" IsChecked="{Binding PRawFish}" Margin="0,4,16,4" />
+                  <CheckBox Content="{x:Static res:Strings.Channel_Takeaway}" IsChecked="{Binding PTakeaway}" Margin="0,4,16,4" />
+                  <CheckBox Content="{x:Static res:Strings.Channel_DineIn}" IsChecked="{Binding PDineIn}" Margin="0,4,16,4" />
+                  <CheckBox Content="{x:Static res:Strings.Channel_Delivery}" IsChecked="{Binding PDelivery}" Margin="0,4,16,4" />
+                </WrapPanel>
+                <TextBlock Text="{x:Static res:Strings.Catalog_TaxMode}" Style="{StaticResource Text.Label}" />
+                <ComboBox ItemsSource="{Binding TaxModes}" SelectedItem="{Binding PTaxMode}" DisplayMemberPath="Text" />
+
+                <TextBlock Text="{x:Static res:Strings.Catalog_OptionGroups}" Style="{StaticResource Text.Section}" />
+                <ItemsControl ItemsSource="{Binding OptionGroupChoices}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                      <CheckBox Content="{Binding Title}" IsChecked="{Binding IsSelected}" />
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <CheckBox Content="{x:Static res:Strings.Catalog_ActiveCheck}" IsChecked="{Binding PActive}" Margin="0,16,0,4" FontWeight="SemiBold" />
+                <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                  <Button Content="{x:Static res:Strings.Common_Save}" Command="{Binding SaveProductCommand}" Margin="0,0,8,0" />
+                  <Button Content="{x:Static res:Strings.Common_Close}" Style="{StaticResource Button.Ghost}" Command="{Binding CloseEditorCommand}" />
+                </StackPanel>
+              </StackPanel>
+              <TextBlock Text="{Binding ErrorMessage}" Style="{StaticResource Text.Error}" />
+              <TextBlock Text="{Binding InfoMessage}" Foreground="{StaticResource Status.Success}" Margin="0,4" />
+
+              <!-- Picture -->
+              <TextBlock Text="{x:Static res:Strings.Catalog_Image}" Style="{StaticResource Text.Section}" />
+              <TextBlock Text="{x:Static res:Strings.Catalog_ImageAfterSave}">
+                <TextBlock.Style>
+                  <Style TargetType="TextBlock" BasedOn="{StaticResource Text.Hint}">
+                    <Style.Triggers>
+                      <DataTrigger Binding="{Binding IsExistingProduct}" Value="True">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                      </DataTrigger>
+                    </Style.Triggers>
+                  </Style>
+                </TextBlock.Style>
+              </TextBlock>
+              <StackPanel Visibility="{Binding IsExistingProduct, Converter={StaticResource BoolToVisibility}}" IsEnabled="{Binding CanManage}">
+                <Image Source="{Binding ProductImage}" MaxHeight="160" HorizontalAlignment="Left" Margin="0,4"
+                       Visibility="{Binding HasImage, Converter={StaticResource BoolToVisibility}}" />
+                <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                  <Button Content="{x:Static res:Strings.Catalog_ChooseImage}" Style="{StaticResource Button.Small}" Command="{Binding ChooseImageCommand}" Margin="0,0,8,0" />
+                  <Button Content="{x:Static res:Strings.Catalog_ClearImage}" Style="{StaticResource Button.SmallGhost}" Command="{Binding ClearImageCommand}"
+                          Visibility="{Binding HasImage, Converter={StaticResource BoolToVisibility}}" />
+                </StackPanel>
+              </StackPanel>
+
+              <!-- Price history of the selected variant (FR-CAT-07) -->
+              <StackPanel Visibility="{Binding IsExistingProduct, Converter={StaticResource BoolToVisibility}}">
+                <TextBlock Text="{x:Static res:Strings.Catalog_PriceHistory}" Style="{StaticResource Text.Section}" />
+                <DataGrid ItemsSource="{Binding PriceHistory}" c:BubbleMouseWheel.IsEnabled="True" MaxHeight="220" RowHeight="34" FontSize="13">
+                  <DataGrid.Columns>
+                    <DataGridTextColumn Header="{x:Static res:Strings.Catalog_HistoryWhen}" Binding="{Binding ChangedAtUtc, Converter={StaticResource LocalTime}}" Width="125"
+                                        ElementStyle="{StaticResource Cell.LeftToRight}" />
+                    <DataGridTextColumn Header="{x:Static res:Strings.Catalog_HistoryOld}" Binding="{Binding OldPrice, StringFormat=0.00, ConverterCulture=en-US}" Width="70" ElementStyle="{StaticResource Cell.LeftToRight}" />
+                    <DataGridTextColumn Header="{x:Static res:Strings.Catalog_HistoryNew}" Binding="{Binding NewPrice, StringFormat=0.00, ConverterCulture=en-US}" Width="70" ElementStyle="{StaticResource Cell.LeftToRight}" />
+                    <DataGridTextColumn Header="{x:Static res:Strings.Catalog_HistoryBy}" Binding="{Binding ChangedBy}" Width="*" />
+                    <DataGridTextColumn Header="{x:Static res:Strings.Catalog_HistoryReason}" Binding="{Binding Reason}" Width="*" />
+                  </DataGrid.Columns>
+                </DataGrid>
+              </StackPanel>
+            </StackPanel>
+          </ScrollViewer>
+        </Grid>
+      </Border>
+    </Grid>
+  </DataTemplate>
+
+  <!-- ===== Daily fish prices (FR-CAT-06) ===== -->
+  <DataTemplate DataType="{x:Type vm:DailyPricesViewModel}">
+    <DockPanel>
+      <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+        <StackPanel>
+          <TextBlock Text="{x:Static res:Strings.DailyPrices_Title}" Style="{StaticResource Text.Title}" Foreground="{StaticResource Brand.Navy900}" Margin="0" />
+          <TextBlock Text="{Binding SummaryText}" Style="{StaticResource Text.Hint}" />
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+          <Button Content="{x:Static res:Strings.Common_Refresh}" Style="{StaticResource Button.Ghost}" Command="{Binding LoadCommand}" Margin="0,0,8,0" />
+          <Button Content="{x:Static res:Strings.DailyPrices_Revert}" Style="{StaticResource Button.Ghost}" Command="{Binding RevertCommand}" Margin="0,0,8,0" />
+          <Button Style="{StaticResource Button.Gold}" Command="{Binding SaveAllCommand}" MinWidth="180">
+            <StackPanel Orientation="Horizontal">
+              <TextBlock Text="{x:Static res:Strings.DailyPrices_SaveAll}" />
+              <TextBlock Text="{Binding ChangedCount, StringFormat=' ({0})'}" />
+            </StackPanel>
+          </Button>
+        </StackPanel>
+      </DockPanel>
+      <TextBlock DockPanel.Dock="Top" Text="{x:Static res:Strings.DailyPrices_Hint}" Style="{StaticResource Text.Hint}" Margin="0,0,0,8"
+                 Visibility="{Binding CanEditPrices, Converter={StaticResource BoolToVisibility}}" />
+      <TextBlock DockPanel.Dock="Top" Text="{x:Static res:Strings.DailyPrices_ReadOnly}" Style="{StaticResource Text.Hint}" Foreground="{StaticResource Brand.Wood600}" Margin="0,0,0,8"
+                 Visibility="{Binding IsReadOnly, Converter={StaticResource BoolToVisibility}}" />
+      <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8" HorizontalAlignment="Left" Width="420">
+        <TextBlock DockPanel.Dock="Left" FontFamily="Segoe MDL2 Assets" Text="&#xE721;" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{StaticResource Neutral.600}" />
+        <TextBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" ToolTip="{x:Static res:Strings.Common_Search}" />
+      </DockPanel>
+      <StackPanel DockPanel.Dock="Bottom">
+        <TextBlock Text="{x:Static res:Strings.DailyPrices_Invalid}" Style="{StaticResource Text.Error}" Visibility="{Binding HasInvalid, Converter={StaticResource BoolToVisibility}}" />
+        <TextBlock Text="{Binding ErrorMessage}" Style="{StaticResource Text.Error}" />
+        <TextBlock Text="{Binding InfoMessage}" Foreground="{StaticResource Status.Success}" FontSize="16" Margin="0,4" />
+      </StackPanel>
+      <DataGrid ItemsSource="{Binding View}" RowHeight="48" FontSize="17">
+        <DataGrid.RowStyle>
+          <Style TargetType="DataGridRow">
+            <Style.Triggers>
+              <DataTrigger Binding="{Binding IsChanged}" Value="True">
+                <Setter Property="Background" Value="{StaticResource Brand.Cream50}" />
+              </DataTrigger>
+            </Style.Triggers>
+          </Style>
+        </DataGrid.RowStyle>
+        <DataGrid.Columns>
+          <DataGridTextColumn Header="{x:Static res:Strings.DailyPrices_Fish}" Binding="{Binding Name}" Width="2*" FontWeight="SemiBold" />
+          <DataGridTextColumn Header="{x:Static res:Strings.DailyPrices_Current}" Binding="{Binding CurrentPriceText}" Width="130" ElementStyle="{StaticResource Cell.LeftToRight}" />
+          <DataGridTemplateColumn Header="{x:Static res:Strings.DailyPrices_New}" Width="170">
+            <DataGridTemplateColumn.CellTemplate>
+              <DataTemplate>
+                <TextBox x:Name="PriceBox" Text="{Binding NewPriceText, UpdateSourceTrigger=PropertyChanged}" FontSize="18" FontWeight="Bold" Margin="4,3"
+                         MinHeight="0" Padding="8,0" FlowDirection="LeftToRight" HorizontalContentAlignment="Right" c:SelectAllOnFocus.IsEnabled="True"
+                         IsReadOnly="{Binding DataContext.IsReadOnly, RelativeSource={RelativeSource AncestorType=DataGrid}}" />
+                <DataTemplate.Triggers>
+                  <DataTrigger Binding="{Binding IsInvalid}" Value="True">
+                    <Setter TargetName="PriceBox" Property="BorderBrush" Value="{StaticResource Status.Danger}" />
+                    <Setter TargetName="PriceBox" Property="BorderThickness" Value="2" />
+                  </DataTrigger>
+                </DataTemplate.Triggers>
+              </DataTemplate>
+            </DataGridTemplateColumn.CellTemplate>
+          </DataGridTemplateColumn>
+          <DataGridTextColumn Header="{x:Static res:Strings.DailyPrices_Difference}" Binding="{Binding DifferenceText}" Width="120" ElementStyle="{StaticResource Cell.LeftToRight}" />
+          <DataGridTextColumn Header="{x:Static res:Strings.DailyPrices_LastChanged}" Binding="{Binding LastChangedText}" Width="160" ElementStyle="{StaticResource Cell.LeftToRight}" />
+          <DataGridTextColumn Header="{x:Static res:Strings.Catalog_Status}" Binding="{Binding StatusText}" Width="90" />
+        </DataGrid.Columns>
+      </DataGrid>
+    </DockPanel>
+  </DataTemplate>
+
+  <!-- ===== Option groups & preparation methods ===== -->
+  <DataTemplate DataType="{x:Type vm:MenuOptionsViewModel}">
+    <Grid>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="24" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+      </Grid.RowDefinitions>
+      <DockPanel Grid.ColumnSpan="3" Margin="0,0,0,12">
+        <TextBlock Text="{x:Static res:Strings.Options_Title}" Style="{StaticResource Text.Title}" Foreground="{StaticResource Brand.Navy900}" Margin="0" VerticalAlignment="Center" />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+          <TextBlock Text="{Binding ErrorMessage}" Style="{StaticResource Text.Error}" VerticalAlignment="Center" Margin="0,0,12,0" />
+          <TextBlock Text="{Binding InfoMessage}" Foreground="{StaticResource Status.Success}" VerticalAlignment="Center" Margin="0,0,12,0" />
+          <Button Content="{x:Static res:Strings.Common_Refresh}" Style="{StaticResource Button.Ghost}" Command="{Binding LoadCommand}" />
+        </StackPanel>
+      </DockPanel>
+
+      <!-- Option groups -->
+      <Border Grid.Row="1" Style="{StaticResource Card.Light}" Padding="16">
+        <DockPanel>
+          <DockPanel DockPanel.Dock="Top">
+            <TextBlock Text="{x:Static res:Strings.Options_Groups}" Style="{StaticResource Text.Section}" Margin="0" VerticalAlignment="Center" />
+            <Button Content="{x:Static res:Strings.Options_NewGroup}" Style="{StaticResource Button.Small}" HorizontalAlignment="Right" Command="{Binding NewGroupCommand}" IsEnabled="{Binding CanManage}" />
+          </DockPanel>
+          <DataGrid DockPanel.Dock="Top" ItemsSource="{Binding Groups}" SelectedItem="{Binding SelectedGroup}" MaxHeight="220" Margin="0,8,0,0">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="{x:Static res:Strings.Options_GroupName}" Binding="{Binding Group.NameAr}" Width="*" />
+              <DataGridTextColumn Header="{x:Static res:Strings.Options_Rule}" Binding="{Binding RuleText}" Width="*" />
+              <DataGridTextColumn Header="{x:Static res:Strings.Options_Contents}" Binding="{Binding Summary}" Width="2*" />
+              <DataGridTextColumn Header="{x:Static res:Strings.Catalog_Status}" Binding="{Binding StatusText}" Width="70" />
+            </DataGrid.Columns>
+          </DataGrid>
+          <ScrollViewer VerticalScrollBarVisibility="Auto" Visibility="{Binding IsGroupEditing, Converter={StaticResource BoolToVisibility}}">
+            <StackPanel IsEnabled="{Binding CanManage}">
+              <TextBlock Text="{x:Static res:Strings.Options_GroupName}" Style="{StaticResource Text.Label}" />
+              <TextBox Text="{Binding GroupName, UpdateSourceTrigger=PropertyChanged}" />
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="12" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                  <TextBlock Text="{x:Static res:Strings.Options_MaxSelect}" Style="{StaticResource Text.Label}" />
+                  <TextBox Text="{Binding GroupMaxSelect, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight" />
+                </StackPanel>
+                <StackPanel Grid.Column="2">
+                  <TextBlock Text="{x:Static res:Strings.Catalog_SortOrder}" Style="{StaticResource Text.Label}" />
+                  <TextBox Text="{Binding GroupSortOrder, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight" />
+                </StackPanel>
+              </Grid>
+              <CheckBox Content="{x:Static res:Strings.Options_RequiredCheck}" IsChecked="{Binding GroupRequired}" Margin="0,8,0,0" />
+              <CheckBox Content="{x:Static res:Strings.Common_Active}" IsChecked="{Binding GroupActive}" />
+              <TextBlock Text="{x:Static res:Strings.Options_OptionsList}" Style="{StaticResource Text.Label}" />
+              <DataGrid ItemsSource="{Binding Options}" IsReadOnly="False" c:BubbleMouseWheel.IsEnabled="True" MinHeight="90">
+                <DataGrid.Columns>
+                  <DataGridTextColumn Header="{x:Static res:Strings.Options_OptionName}" Binding="{Binding NameAr, UpdateSourceTrigger=PropertyChanged}" Width="*" EditingElementStyle="{StaticResource Cell.EditBox}" />
+                  <DataGridTextColumn Header="{x:Static res:Strings.Options_OptionPrice}" Binding="{Binding PriceText, UpdateSourceTrigger=PropertyChanged}" Width="110"
+                                      EditingElementStyle="{StaticResource Cell.EditBoxLtr}" ElementStyle="{StaticResource Cell.LeftToRight}" />
+                  <DataGridTemplateColumn Header="{x:Static res:Strings.Common_Active}" Width="60">
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <CheckBox IsChecked="{Binding IsActive, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Center" Margin="0" />
+                      </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                  </DataGridTemplateColumn>
+                  <DataGridTemplateColumn Width="44">
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <Button Style="{StaticResource Button.SmallGhost}" Padding="6,0" MinHeight="30" ToolTip="{x:Static res:Strings.Common_Remove}"
+                                Command="{Binding DataContext.RemoveOptionCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}" CommandParameter="{Binding}">
+                          <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE711;" />
+                        </Button>
+                      </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                  </DataGridTemplateColumn>
+                </DataGrid.Columns>
+              </DataGrid>
+              <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                <Button Content="{x:Static res:Strings.Options_AddOption}" Style="{StaticResource Button.SmallGhost}" Command="{Binding AddOptionCommand}" Margin="0,0,8,0" />
+                <Button Content="{x:Static res:Strings.Common_Save}" Command="{Binding SaveGroupCommand}" />
+              </StackPanel>
+            </StackPanel>
+          </ScrollViewer>
+        </DockPanel>
+      </Border>
+
+      <!-- Preparation methods -->
+      <Border Grid.Row="1" Grid.Column="2" Style="{StaticResource Card.Light}" Padding="16">
+        <DockPanel>
+          <DockPanel DockPanel.Dock="Top">
+            <TextBlock Text="{x:Static res:Strings.Options_Preparation}" Style="{StaticResource Text.Section}" Margin="0" VerticalAlignment="Center" />
+            <Button Content="{x:Static res:Strings.Options_NewMethod}" Style="{StaticResource Button.Small}" HorizontalAlignment="Right" Command="{Binding NewMethodCommand}" IsEnabled="{Binding CanManage}" />
+          </DockPanel>
+          <TextBlock DockPanel.Dock="Top" Text="{x:Static res:Strings.Options_FeeHint}" Style="{StaticResource Text.Hint}" Margin="0,4,0,0" />
+          <DataGrid DockPanel.Dock="Top" ItemsSource="{Binding Methods}" SelectedItem="{Binding SelectedMethod}" MaxHeight="300" Margin="0,8,0,0">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="{x:Static res:Strings.Options_MethodName}" Binding="{Binding Method.NameAr}" Width="*" />
+              <DataGridTextColumn Header="{x:Static res:Strings.Options_Kind}" Binding="{Binding KindText}" Width="*" />
+              <DataGridTextColumn Header="{x:Static res:Strings.Options_Fee}" Binding="{Binding FeeText}" Width="125" ElementStyle="{StaticResource Cell.LeftToRight}" />
+              <DataGridTextColumn Header="{x:Static res:Strings.Options_RequiresKitchen}" Binding="{Binding KitchenText}" Width="80" />
+              <DataGridTextColumn Header="{x:Static res:Strings.Catalog_Status}" Binding="{Binding StatusText}" Width="70" />
+            </DataGrid.Columns>
+          </DataGrid>
+          <ScrollViewer VerticalScrollBarVisibility="Auto" Visibility="{Binding IsMethodEditing, Converter={StaticResource BoolToVisibility}}">
+            <StackPanel IsEnabled="{Binding CanManage}">
+              <TextBlock Text="{x:Static res:Strings.Options_MethodName}" Style="{StaticResource Text.Label}" />
+              <TextBox Text="{Binding MethodName, UpdateSourceTrigger=PropertyChanged}" />
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="12" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="12" />
+                  <ColumnDefinition Width="80" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                  <TextBlock Text="{x:Static res:Strings.Options_Kind}" Style="{StaticResource Text.Label}" />
+                  <ComboBox ItemsSource="{Binding Kinds}" SelectedItem="{Binding MethodKind}" DisplayMemberPath="Text" />
+                </StackPanel>
+                <StackPanel Grid.Column="2" IsEnabled="{Binding CanEditFees}">
+                  <TextBlock Text="{x:Static res:Strings.Options_Fee}" Style="{StaticResource Text.Label}" />
+                  <TextBox Text="{Binding MethodFeeText, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight" c:SelectAllOnFocus.IsEnabled="True" />
+                </StackPanel>
+                <StackPanel Grid.Column="4">
+                  <TextBlock Text="{x:Static res:Strings.Catalog_SortOrder}" Style="{StaticResource Text.Label}" />
+                  <TextBox Text="{Binding MethodSortOrder, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight" />
+                </StackPanel>
+              </Grid>
+              <CheckBox Content="{x:Static res:Strings.Options_RequiresKitchenCheck}" IsChecked="{Binding MethodRequiresKitchen}" Margin="0,8,0,0" />
+              <CheckBox Content="{x:Static res:Strings.Common_Active}" IsChecked="{Binding MethodActive}" />
+              <Button Content="{x:Static res:Strings.Common_Save}" HorizontalAlignment="Left" Margin="0,12,0,0" Command="{Binding SaveMethodCommand}" />
+            </StackPanel>
+          </ScrollViewer>
+        </DockPanel>
+      </Border>
+    </Grid>
+  </DataTemplate>
+</ResourceDictionary>

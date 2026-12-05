@@ -1,0 +1,90 @@
+<Window x:Class="FishRestaurant.Setup.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:FishRestaurant.Setup"
+        Title="إعداد نظام سمكة قرش" Width="980" Height="820" MinWidth="820" MinHeight="600"
+        WindowStartupLocation="CenterScreen" FlowDirection="RightToLeft" Language="ar-EG"
+        NumberSubstitution.Substitution="European"
+        FontFamily="Cairo, Segoe UI" FontSize="14" Background="{StaticResource Neutral100}">
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+    <Border Background="{StaticResource Navy900}" Padding="24,16">
+      <StackPanel>
+        <TextBlock Text="سمكة قرش — الإعداد" FontSize="24" FontWeight="Bold" Foreground="{StaticResource Gold400}" />
+        <TextBlock Text="يُشغَّل على الجهاز الرئيسي (الذي يستضيف قاعدة البيانات). ربط الجهاز الثاني يأتي في مرحلة المثبّت." Foreground="White" Margin="0,4,0,0" />
+      </StackPanel>
+    </Border>
+
+    <Grid Grid.Row="1" Margin="24">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="3*" />
+        <ColumnDefinition Width="16" />
+        <ColumnDefinition Width="2*" />
+      </Grid.ColumnDefinitions>
+
+      <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+          <!-- Step 1 -->
+          <Border Style="{StaticResource Step}">
+            <StackPanel>
+              <TextBlock Text="1. خادم قاعدة البيانات" Style="{StaticResource StepTitle}" />
+              <TextBlock Text="SQL Server" Style="{StaticResource Label}" />
+              <TextBox Text="{Binding Server, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight" />
+              <TextBlock Text="اسم قاعدة البيانات" Style="{StaticResource Label}" />
+              <TextBox Text="{Binding Database, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight" />
+              <RadioButton Content="حساب SQL خاص بالبرنامج (موصى به للتشغيل الفعلي)" IsChecked="{Binding UseSqlLogin}" Margin="0,12,0,0" GroupName="auth" />
+              <RadioButton Content="مصادقة Windows (جهاز تطوير واحد فقط)" Margin="0,4,0,0" GroupName="auth" />
+              <Button Content="فحص الخادم" HorizontalAlignment="Left" Margin="0,12,0,0" Command="{Binding CheckServerCommand}" />
+              <TextBlock Text="{Binding ServerSummary}" TextWrapping="Wrap" Margin="0,8,0,0" />
+            </StackPanel>
+          </Border>
+
+          <!-- Step 2 -->
+          <Border Style="{StaticResource Step}">
+            <StackPanel>
+              <TextBlock Text="2. قاعدة البيانات وهذه المحطة" Style="{StaticResource StepTitle}" />
+              <TextBlock Text="اسم المحطة" Style="{StaticResource Label}" />
+              <TextBox Text="{Binding StationName, UpdateSourceTrigger=PropertyChanged}" />
+              <TextBlock Text="نوع المحطة" Style="{StaticResource Label}" />
+              <ComboBox ItemsSource="{Binding StationTypes}" SelectedItem="{Binding SelectedStationType}" DisplayMemberPath="Text" />
+              <Button Content="إنشاء / ترقية قاعدة البيانات وتسجيل المحطة" HorizontalAlignment="Left" Margin="0,12,0,0" Command="{Binding ProvisionCommand}" />
+              <TextBlock Margin="0,8,0,0" TextWrapping="Wrap" Foreground="{StaticResource Neutral600}">
+                <Run Text="ملف الإعداد:" /> <Run Text="{Binding ConfigPath, Mode=OneWay}" />
+              </TextBlock>
+            </StackPanel>
+          </Border>
+
+          <!-- Step 3 -->
+          <Border Style="{StaticResource Step}" Visibility="{Binding NeedsFirstManager, Converter={StaticResource BoolToVisibility}}">
+            <StackPanel>
+              <TextBlock Text="3. حساب المدير الأول" Style="{StaticResource StepTitle}" />
+              <TextBlock Text="اسم المستخدم" Style="{StaticResource Label}" />
+              <TextBox Text="{Binding ManagerUsername, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight" />
+              <TextBlock Text="الاسم" Style="{StaticResource Label}" />
+              <TextBox Text="{Binding ManagerDisplayName, UpdateSourceTrigger=PropertyChanged}" />
+              <TextBlock Text="كلمة المرور" Style="{StaticResource Label}" />
+              <PasswordBox x:Name="ManagerPassword" FlowDirection="LeftToRight" PasswordChanged="OnManagerPasswordChanged" />
+              <TextBlock Text="تأكيد كلمة المرور" Style="{StaticResource Label}" />
+              <PasswordBox x:Name="ManagerConfirm" FlowDirection="LeftToRight" PasswordChanged="OnManagerPasswordChanged" />
+              <Button Content="إنشاء المدير" HorizontalAlignment="Left" Margin="0,12,0,0" Command="{Binding CreateManagerCommand}" />
+            </StackPanel>
+          </Border>
+
+          <TextBlock Text="{Binding ErrorMessage}" Foreground="{StaticResource Danger}" TextWrapping="Wrap" FontWeight="SemiBold" />
+          <TextBlock Text="{Binding SuccessMessage}" Foreground="{StaticResource Success}" TextWrapping="Wrap" FontWeight="SemiBold" />
+          <ProgressBar IsIndeterminate="True" Height="6" Margin="0,8,0,0" Visibility="{Binding IsBusy, Converter={StaticResource BoolToVisibility}}" />
+        </StackPanel>
+      </ScrollViewer>
+
+      <Border Grid.Column="2" Style="{StaticResource Step}" Margin="0">
+        <DockPanel>
+          <TextBlock DockPanel.Dock="Top" Text="السجل" Style="{StaticResource StepTitle}" />
+          <ListBox ItemsSource="{Binding Log}" BorderThickness="0" FontFamily="Consolas, Segoe UI" FontSize="12" />
+        </DockPanel>
+      </Border>
+    </Grid>
+  </Grid>
+</Window>

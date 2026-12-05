@@ -1,0 +1,58 @@
+root = true
+
+[*]
+charset = utf-8
+indent_style = space
+indent_size = 4
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{csproj,props,targets,xml,json,xaml,resx}]
+indent_size = 2
+
+[*.md]
+trim_trailing_whitespace = false
+
+[*.cs]
+csharp_style_namespace_declarations = file_scoped:warning
+csharp_prefer_braces = when_multiline:suggestion
+csharp_style_var_for_built_in_types = true:silent
+csharp_style_var_when_type_is_apparent = true:silent
+dotnet_style_qualification_for_field = false:silent
+dotnet_sort_system_directives_first = true
+# Money/time rules are enforced by review + tests; keep analyzers practical:
+dotnet_diagnostic.CA1707.severity = none   # underscores in test names
+dotnet_diagnostic.CA1848.severity = none   # LoggerMessage delegates (not needed at this scale)
+dotnet_diagnostic.CA1716.severity = none   # reserved keywords in namespaces (e.g. Shared)
+dotnet_diagnostic.CA1724.severity = none
+dotnet_diagnostic.CA1515.severity = none   # make types internal
+dotnet_diagnostic.CA1062.severity = none   # nullable reference types cover this
+dotnet_diagnostic.CA1303.severity = none   # literal strings (UI strings live in resx)
+dotnet_diagnostic.CA1812.severity = none   # DI-instantiated internal classes
+dotnet_diagnostic.CA1305.severity = suggestion
+dotnet_diagnostic.CA1311.severity = suggestion
+dotnet_diagnostic.CA1304.severity = suggestion
+dotnet_diagnostic.CA1002.severity = none
+dotnet_diagnostic.CA2007.severity = none   # ConfigureAwait (WPF app)
+dotnet_diagnostic.CA1031.severity = suggestion
+dotnet_diagnostic.CA1819.severity = none
+dotnet_diagnostic.CA2227.severity = none
+dotnet_diagnostic.CA1711.severity = none
+dotnet_diagnostic.CA1860.severity = suggestion
+dotnet_diagnostic.IDE0005.severity = none
+dotnet_diagnostic.CA1873.severity = none   # cheap log arguments
+
+# EF Core migrations are generated code
+[**/Persistence/Migrations/*.cs]
+generated_code = true
+dotnet_analyzer_diagnostic.severity = none
+
+[tests/**.cs]
+dotnet_diagnostic.xUnit1051.severity = none   # test cancellation tokens: not needed for these short tests
+dotnet_diagnostic.CA2000.severity = none
+dotnet_diagnostic.CA1849.severity = none
+dotnet_diagnostic.CA2100.severity = none      # test SQL is built from constants
+
+[src/FishRestaurant.{Desktop,Setup}/**.cs]
+dotnet_diagnostic.CA1822.severity = none   # WPF binds to instance properties
+dotnet_diagnostic.CA1863.severity = none   # UI string formatting is not hot-path

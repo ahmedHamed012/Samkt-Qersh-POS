@@ -1,0 +1,195 @@
+{
+  "source": "menu/WhatsApp Image 2026-12-04 at 5.12.06 PM.jpeg + 5.12.13 PM.jpeg, transcribed 2026-12-05 (FR-CAT-10). The owner must check names and prices before go-live. Items with price null were unreadable or have no price on the menu: they are imported inactive with price 0.",
+  "optionGroups": [
+    { "key": "pasta", "nameAr": "نوع المكرونة", "required": true, "maxSelect": 1, "options": [ "بنا", "اسباجتي" ] },
+    { "key": "rice", "nameAr": "نوع الأرز", "required": true, "maxSelect": 1, "options": [ "أرز صيادية", "أرز بسمتي أبيض", "أرز بسمتي أصفر", "أرز خلطة" ] }
+  ],
+  "preparationMethods": [
+    { "nameAr": "تنظيف", "kind": "Cleaning", "fee": 0, "requiresKitchen": false },
+    { "nameAr": "تتبيل", "kind": "Marination", "fee": 0, "requiresKitchen": false },
+    { "nameAr": "مشوي", "kind": "Cooking", "fee": 0, "requiresKitchen": true },
+    { "nameAr": "مقلي", "kind": "Cooking", "fee": 0, "requiresKitchen": true },
+    { "nameAr": "صيادية", "kind": "Cooking", "fee": 0, "requiresKitchen": true },
+    { "nameAr": "سنجاري", "kind": "Cooking", "fee": 0, "requiresKitchen": true }
+  ],
+  "categories": [
+    {
+      "nameAr": "الأسماك والقشريات",
+      "nameEn": "Fresh fish & seafood (today's price)",
+      "color": "#1667C7",
+      "channels": [ "RawFish" ],
+      "defaults": { "unit": "Kg", "soldByWeight": true, "allowsPreparation": true, "trackInventory": true, "requiresKitchen": false, "dailyPrice": true },
+      "products": [
+        { "nameAr": "بلطي" }, { "nameAr": "بوري" }, { "nameAr": "لوت" }, { "nameAr": "دنيس" }, { "nameAr": "قاروص" },
+        { "nameAr": "مكرونة بلدي" }, { "nameAr": "بربون بلدي" }, { "nameAr": "مرجان بلدي" }, { "nameAr": "سبيط بلدي" },
+        { "nameAr": "كلماري بلدي" }, { "nameAr": "كابوريا ذكر" }, { "nameAr": "كابوريا أنثى" }, { "nameAr": "بلح البحر" },
+        { "nameAr": "جندوفلي" }, { "nameAr": "جندوفلي عرايس" }, { "nameAr": "شعور" }, { "nameAr": "ناجل" }, { "nameAr": "وقار" },
+        { "nameAr": "ثعبان بلدي" }, { "nameAr": "بياض" }, { "nameAr": "سالمون" }, { "nameAr": "تونة" }, { "nameAr": "ماكريل" },
+        { "nameAr": "جمبري" }, { "nameAr": "استاكوزا" }, { "nameAr": "بكلاويز بلدي" }, { "nameAr": "بطارخ بلدي" }
+      ]
+    },
+    {
+      "nameAr": "الوجبات",
+      "color": "#D9A21B",
+      "channels": [ "Takeaway", "DineIn", "Delivery" ],
+      "defaults": { "unit": "Plate", "requiresKitchen": true },
+      "products": [
+        { "nameAr": "وجبة بلطي", "description": "سمكة + أرز + سلطة + طحينة", "price": 120 },
+        { "nameAr": "وجبة بوري", "description": "سمكة + أرز + سلطة + طحينة", "price": 200 },
+        { "nameAr": "وجبة ماكريل", "description": "سمكة + أرز + سلطة + طحينة", "price": 220 },
+        { "nameAr": "وجبة دنيس", "description": "سمكة + أرز + سلطة + طحينة", "price": 450 },
+        { "nameAr": "وجبة الفسفورية", "description": "بطارخ + سبيط + جمبري + فيليه + أرز + سلطة + طحينة", "price": 450 },
+        { "nameAr": "وجبة جمبري", "description": "جمبري + أرز + سلطة + طحينة", "price": 250 },
+        { "nameAr": "وجبة فيليه", "description": "سمك فيليه + أرز + سلطة + طحينة", "price": 125 }
+      ]
+    },
+    {
+      "nameAr": "الأطباق",
+      "color": "#0E3470",
+      "channels": [ "Takeaway", "DineIn", "Delivery" ],
+      "defaults": { "unit": "Plate", "requiresKitchen": true },
+      "products": [
+        { "nameAr": "كاليماري محشي سي فود", "description": "سونية", "price": 150 },
+        { "nameAr": "جمبري بترفلاي", "description": "أرز بسمتي", "price": 350 },
+        { "nameAr": "جمبري خلطة", "description": "أرز صيادية", "price": 320 },
+        { "nameAr": "سبيط مقلي", "description": "أرز حسب الطلب", "price": 250, "optionGroups": [ "rice" ] },
+        { "nameAr": "سبيط فاهيتا", "description": "أرز حسب الطلب", "price": 270, "optionGroups": [ "rice" ] },
+        { "nameAr": "سلمون", "description": "خضار سونية", "price": 350 },
+        { "nameAr": "تونة", "description": "خضار سونية", "price": null },
+        { "nameAr": "جمبري فاهيتا", "description": "أرز حسب الطلب", "price": 320, "optionGroups": [ "rice" ] },
+        { "nameAr": "أخطبوط مشوي", "description": "خضار سونية", "price": null },
+        { "nameAr": "أخطبوط سلطة", "price": null },
+        { "nameAr": "فيش أند شيبس", "description": "سلطة ذرة", "price": 130 },
+        { "nameAr": "ميكس سي فود مقلي", "description": "سبيط - فيليه - جمبري (أرز حسب الطلب)", "price": 400, "optionGroups": [ "rice" ] },
+        { "nameAr": "ميكس سي فود مشوي", "description": "سبيط - فيليه - جمبري (أرز حسب الطلب)", "price": 400, "optionGroups": [ "rice" ] },
+        { "nameAr": "سطل ميكس سي فود", "description": "سبيط - فيليه - جمبري - كابوريا - استاكوزا - بلح بحر - جندوفلي (أرز بسمتي أبيض)", "price": null },
+        { "nameAr": "ملوخية جمبري", "price": 130 },
+        { "nameAr": "ملوخية سادة", "price": 50 },
+        { "nameAr": "كفتة جمبري", "price": null },
+        { "nameAr": "حواوشي سي فود", "price": 120 },
+        { "nameAr": "سلطة رنجة", "price": null },
+        { "nameAr": "شاورما رنجة", "price": null },
+        { "nameAr": "سلطة بطارخ رنجة", "price": null },
+        { "nameAr": "بسبوسة بطارخ", "description": "حسب الوزن", "price": null, "unit": "Kg", "soldByWeight": true }
+      ]
+    },
+    {
+      "nameAr": "الطواجن",
+      "color": "#7A4E2D",
+      "channels": [ "Takeaway", "DineIn", "Delivery" ],
+      "defaults": { "unit": "Plate", "requiresKitchen": true },
+      "products": [
+        { "nameAr": "طاجن جمبري ريد صوص", "price": 350 },
+        { "nameAr": "طاجن جمبري وايت صوص", "price": 170 },
+        { "nameAr": "طاجن سبيط ريد صوص", "price": 270 },
+        { "nameAr": "طاجن سبيط وايت صوص", "price": 300 },
+        { "nameAr": "طاجن فيليه ريد صوص", "price": 250 },
+        { "nameAr": "طاجن فيليه وايت صوص", "price": 270 },
+        { "nameAr": "طاجن بياض ريد صوص", "price": 100 },
+        { "nameAr": "طاجن ميكس", "description": "سبيط - فيليه - جمبري", "price": 350 },
+        { "nameAr": "طاجن فسفور", "description": "بطارخ - بيض سبيط", "price": null },
+        { "nameAr": "طاجن فسفور عالي", "description": "جمبري - بطارخ - بيض سبيط", "price": null },
+        { "nameAr": "طاجن سمكة قرش", "description": "جمبري - سبيط - فيليه - كابوريا - بطارخ - بيض سبيط", "price": null },
+        { "nameAr": "طاجن مكرونة جمبري وايت صوص", "price": 180 },
+        { "nameAr": "طاجن مكرونة ميكس وايت صوص", "price": 150 }
+      ]
+    },
+    {
+      "nameAr": "الشوربة",
+      "color": "#C0392B",
+      "channels": [ "Takeaway", "DineIn", "Delivery" ],
+      "defaults": { "unit": "Portion", "requiresKitchen": true },
+      "products": [
+        { "nameAr": "شوربة سادة ريد صوص", "price": 40 },
+        { "nameAr": "شوربة جمبري وايت صوص", "price": 120 },
+        { "nameAr": "شوربة جمبري ريد صوص", "price": 140 },
+        { "nameAr": "شوربة سي فود ريد صوص", "price": 140 },
+        { "nameAr": "شوربة سي فود وايت صوص", "price": 180 },
+        { "nameAr": "شوربة جندوفلي", "price": 80 },
+        { "nameAr": "شوربة بلح البحر", "price": 100 },
+        { "nameAr": "شوربة كابوريا", "price": 70 },
+        { "nameAr": "شوربة استاكوزا", "price": null }
+      ]
+    },
+    {
+      "nameAr": "الأرز",
+      "color": "#F2C14E",
+      "channels": [ "Takeaway", "DineIn", "Delivery" ],
+      "defaults": { "unit": "Plate", "requiresKitchen": true },
+      "products": [
+        { "nameAr": "أرز صيادية", "price": 35 },
+        { "nameAr": "أرز بسمتي أبيض", "price": 45 },
+        { "nameAr": "أرز بسمتي أصفر", "price": 45 },
+        { "nameAr": "أرز سي فود", "price": 140 },
+        { "nameAr": "أرز جمبري", "price": 130 },
+        { "nameAr": "أرز سبيط", "price": 130 },
+        { "nameAr": "أرز فيليه", "price": 100 },
+        { "nameAr": "أرز ميكس سي فود", "price": 180 },
+        { "nameAr": "أرز خلطة", "price": 50 }
+      ]
+    },
+    {
+      "nameAr": "المكرونة",
+      "color": "#E67E22",
+      "channels": [ "Takeaway", "DineIn", "Delivery" ],
+      "defaults": { "unit": "Plate", "requiresKitchen": true },
+      "products": [
+        { "nameAr": "مكرونة ريد صوص سادة", "price": 40, "optionGroups": [ "pasta" ] },
+        { "nameAr": "مكرونة وايت صوص سادة", "price": 50, "optionGroups": [ "pasta" ] },
+        { "nameAr": "مكرونة جمبري ريد صوص", "price": 120, "optionGroups": [ "pasta" ] },
+        { "nameAr": "مكرونة جمبري وايت صوص", "price": 140, "optionGroups": [ "pasta" ] },
+        { "nameAr": "مكرونة ميكس سي فود وايت صوص", "price": 140, "optionGroups": [ "pasta" ] },
+        { "nameAr": "مكرونة ميكس سي فود ريد صوص", "price": 150, "optionGroups": [ "pasta" ] }
+      ]
+    },
+    {
+      "nameAr": "السندوتشات",
+      "color": "#2E7D32",
+      "channels": [ "Takeaway", "DineIn", "Delivery" ],
+      "defaults": { "unit": "Piece", "requiresKitchen": true },
+      "products": [
+        { "nameAr": "سندوتش جمبري وسط", "variants": [ { "nameAr": "بلدي", "price": 60 }, { "nameAr": "فرنساوي", "price": 70 } ] },
+        { "nameAr": "سندوتش جمبري كبير", "variants": [ { "nameAr": "بلدي", "price": 80 }, { "nameAr": "فرنساوي", "price": 100 } ] },
+        { "nameAr": "سندوتش سبيط", "variants": [ { "nameAr": "بلدي", "price": 60 }, { "nameAr": "فرنساوي", "price": 70 } ] },
+        { "nameAr": "سندوتش فيليه", "variants": [ { "nameAr": "بلدي", "price": 50 }, { "nameAr": "فرنساوي", "price": 60 } ] },
+        { "nameAr": "سندوتش بطارخ", "variants": [ { "nameAr": "بلدي", "price": null }, { "nameAr": "فرنساوي", "price": null } ] },
+        { "nameAr": "سندوتش كفتة جمبري", "variants": [ { "nameAr": "بلدي", "price": null }, { "nameAr": "فرنساوي", "price": null } ] }
+      ]
+    },
+    {
+      "nameAr": "السلطات",
+      "color": "#43A047",
+      "channels": [ "Takeaway", "DineIn", "Delivery" ],
+      "defaults": { "unit": "Plate", "requiresKitchen": true },
+      "products": [
+        { "nameAr": "طحينة", "price": 15 },
+        { "nameAr": "سلطة خضرا", "price": 15 },
+        { "nameAr": "خيار مخلل", "price": 15 },
+        { "nameAr": "طماطم مخللة", "price": 20 },
+        { "nameAr": "باذنجان مخلل", "price": 20 },
+        { "nameAr": "بابا غنوج", "price": 20 },
+        { "nameAr": "سلطة حمص", "price": 30 },
+        { "nameAr": "سلطة يوناني", "price": 70 },
+        { "nameAr": "ميكس شرايح", "price": 20 },
+        { "nameAr": "بطاطس مخللة", "price": 25, "verify": "name hard to read on the photo" },
+        { "nameAr": "بطاطس بوم فريت", "price": 30 },
+        { "nameAr": "سلطة ذرة", "price": 40 },
+        { "nameAr": "بطاطا حارة", "price": 40 },
+        { "nameAr": "بسارية فرايد", "price": 40 }
+      ]
+    },
+    {
+      "nameAr": "الصوصات",
+      "color": "#8E24AA",
+      "channels": [ "Takeaway", "DineIn", "Delivery" ],
+      "defaults": { "unit": "Portion", "requiresKitchen": true },
+      "products": [
+        { "nameAr": "صوص البترفلاي", "price": 40 },
+        { "nameAr": "صوص البتر ليمون", "price": 35 },
+        { "nameAr": "صوص التارتار", "price": 30 },
+        { "nameAr": "صوص الباربكيو", "price": 35 },
+        { "nameAr": "صوص الرانش", "price": 40 }
+      ]
+    }
+  ]
+}
